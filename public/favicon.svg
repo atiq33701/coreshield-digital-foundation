@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="CoreShield Solutions favicon">
+  <rect width="64" height="64" rx="18" fill="#0F172A"/>
+  <path d="M32 7 52 16v15c0 13.3-9.7 22.6-20 27.7C19.7 53.6 10 44.3 10 31V16L32 7Z" fill="#C77A3F"/>
+  <path d="M32 14 45.5 19v11c0 8.9-6.6 15-13.5 18.7C25.6 45 19 38.9 19 30V19L32 14Z" fill="#0F172A"/>
+  <path d="M22 31h20M22 26h20M22 36h20" stroke="#C77A3F" stroke-width="3" stroke-linecap="round"/>
+</svg>
