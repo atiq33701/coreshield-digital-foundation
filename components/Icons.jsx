@@ -20,6 +20,9 @@ const P = {
   chevL: "m14 6-6 6 6 6",
   chevR: "m10 6 6 6-6 6",
   arrow: "M4 12h15m-6-7 7 7-7 7",
+  syringe: "M18 2l4 4M17 7l3-3M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5M9 11l4 4M5 19l-3 3",
+  crack: "M13 2 5 13.5h5.5L9 22l8.5-11.5H12L13 2Z",
+  roof: "M2.5 12.8 12 4l9.5 8.8M5.6 10.6V20h12.8v-9.4",
 };
 export function Icon({ name, className = "h-5 w-5" }) {
   if (name === "pin") return (<svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={P.pin} /><circle cx="12" cy="10" r="2.5" /></svg>);

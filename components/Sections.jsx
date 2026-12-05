@@ -79,7 +79,7 @@ export function ServicesGrid({ detailed = false }) {
           <article className="group h-full overflow-hidden rounded-2xl border border-line bg-white transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-[0_18px_40px_rgba(10,31,54,0.12)]">
             <div className="relative h-44 overflow-hidden">
               <Image src={s.img} alt={t(s.title)} fill sizes="(max-width:768px) 100vw, 25vw" className="object-cover transition duration-500 group-hover:scale-105" />
-              <span className="absolute start-3 top-3 rounded-full bg-white px-2.5 py-1 text-xs font-extrabold text-primary shadow">{s.n}</span>
+              <span className="absolute inset-s-3 top-3 rounded-full bg-white px-2.5 py-1 text-xs font-extrabold text-primary shadow">{s.n}</span>
             </div>
             <div className="p-5">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-card text-primary"><Icon name={s.icon} className="h-5 w-5" /></span>
@@ -111,12 +111,12 @@ export function WhyUs() {
     <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <Reveal>
         <div className="relative">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+          <div className="relative aspect-4/3 overflow-hidden rounded-2xl">
             <Image src="/images/why-us.webp" alt={t({ en: "CoreShield installation crew preparing a concrete slab on a Riyadh job site", ar: "فريق كور شيلد يعمل في موقع بالرياض" })} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
           </div>
-          <div className="absolute -bottom-6 start-6 rounded-2xl bg-navy px-6 py-4 text-white shadow-xl">
+          <div className="absolute -bottom-6 inset-s-6 rounded-2xl bg-navy px-6 py-4 text-white shadow-xl">
             <p className="text-3xl font-extrabold text-glow">14+</p>
-            <p className="mt-0.5 max-w-[13rem] text-[0.7rem] font-bold tracking-[0.14em] uppercase">{t({ en: "Years delivering projects across Saudi Arabia", ar: "سنوات من المشاريع في أنحاء المملكة" })}</p>
+            <p className="mt-0.5 max-w-52 text-[0.7rem] font-bold tracking-[0.14em] uppercase">{t({ en: "Years delivering projects across Saudi Arabia", ar: "سنوات من المشاريع في أنحاء المملكة" })}</p>
           </div>
         </div>
       </Reveal>
@@ -148,8 +148,8 @@ export function Lightbox({ item, onClose }) {
   }, [onClose]);
   if (!item) return null;
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-navy/95 p-4" role="dialog" aria-modal="true" onClick={onClose}>
-      <button onClick={onClose} aria-label="Close image" className="absolute end-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/25">
+    <div className="fixed inset-0 z-80 flex items-center justify-center bg-navy/95 p-4" role="dialog" aria-modal="true" onClick={onClose}>
+      <button onClick={onClose} aria-label="Close image" className="absolute inset-e-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/25">
         <Icon name="x" className="h-5 w-5" />
       </button>
       <figure className="max-h-[88vh] max-w-4xl" onClick={(e) => e.stopPropagation()}>
@@ -171,7 +171,7 @@ export function ProjectsGrid({ items }) {
         {items.map((g, i) => (
           <Reveal key={i} delay={(i % 3) * 80}>
             <button onClick={() => setActive(g)} aria-label={`Open larger view of ${t(g.alt)}`} className="group block w-full overflow-hidden rounded-2xl border border-line bg-white text-start shadow-sm transition hover:shadow-[0_18px_40px_rgba(10,31,54,0.14)]">
-              <span className="relative block aspect-[4/3] overflow-hidden">
+              <span className="relative block aspect-4/3 overflow-hidden">
                 <Image src={g.img} alt={t(g.alt)} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" />
               </span>
               <span className="flex items-center gap-2 px-5 py-4 font-semibold text-navy">
@@ -414,8 +414,8 @@ export function CtaCard({ eyebrow, title, primary, primaryHref, secondary, secon
 export function FloatingButtons() {
   const { t } = useLang();
   return (
-    <div className="fixed end-5 bottom-5 z-50 flex items-center gap-3 sm:end-6 sm:bottom-6">
-      <a href={SITE.waLink} target="_blank" rel="noreferrer" aria-label={t({ en: "Message CoreShield Solutions on WhatsApp", ar: "تواصل عبر واتساب" })} title={t({ en: "Call us", ar: "اتصل بنا" })}
+    <div className="fixed inset-e-5 bottom-5 z-50 flex items-center gap-3 sm:inset-e-6 sm:bottom-6">
+      <a href={`tel:${SITE.phoneIntl}`} aria-label={t({ en: "Call CoreShield Solutions", ar: "اتصل بنا" })} title={t({ en: "Call us", ar: "اتصل بنا" })}
          className="contact-attention flex items-center gap-2 rounded-full bg-navy px-5 py-3 font-bold text-white shadow-[0_10px_30px_rgba(10,31,54,0.35)] transition hover:bg-primary">
         <Icon name="phone" className="h-4.5 w-4.5" /> {t(CTA.call)}
       </a>
